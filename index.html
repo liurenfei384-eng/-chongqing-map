@@ -703,7 +703,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .name-label:before{display:none}
 .leaflet-popup-content{font-size:15px}
 @media(min-width:700px){#map{top:168px}}
-</style></head><body><div id="tabs"><button data-t="map" class="on">地图</button><button data-t="guide">游玩攻略</button><button data-t="food">美食地图</button></div>
+<style>
+#p-info .quick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#p-info .quick a{padding:6px 12px;border:1px solid #e33;color:#e33;border-radius:16px;text-decoration:none;font-size:14px;font-weight:600}
+#p-info .call{display:inline-block;padding:8px 16px;margin:4px 4px 4px 0;background:#e33;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold}
+#p-info .chk{display:block;padding:7px 10px;margin:4px 0;background:#fafafa;border:1px solid #eee;border-radius:8px;font-size:15px}
+#p-info .chk input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+#p-info .chk.done{color:#999;text-decoration:line-through}
+#prog{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:8px 0}
+#progbar{height:100%;width:0;background:#2a9d4a;transition:width .3s}
+#countdown{font-size:20px;font-weight:bold;color:#e33;text-align:center;padding:12px;background:#fff3f3;border-radius:10px;margin:10px 0}
+</style></head><body><div id="tabs"><button data-t="map" class="on">地图</button><button data-t="guide">游玩攻略</button><button data-t="food">美食地图</button><button data-t="info">实用信息</button></div>
 <div id="bar"><h1>重庆跨年地图（12/30–1/4）</h1>
 <button class="btn on" data-c="all">全部</button><button class="btn" data-c="hotel"><span class="dot" style="background:#7b3fe4"></span>酒店</button><button class="btn" data-c="sight"><span class="dot" style="background:#0a9aa7"></span>景点</button><button class="btn" data-c="food"><span class="dot" style="background:#e33"></span>美食</button><button class="btn" data-c="show"><span class="dot" style="background:#e8a200"></span>跨年观赏★</button>
 <div id="legend"><span><span class="dot" style="background:#7b3fe4"></span>住·酒店</span><span><span class="dot" style="background:#0a9aa7"></span>景·景点</span><span><span class="dot" style="background:#e33"></span>食·美食</span><span><span class="dot" style="background:#e8a200"></span>★·跨年观赏</span><span style="color:#888">放大地图显示名称</span></div>
@@ -965,7 +975,113 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <li>[ ] 盐水鸭冷串串（胖子好，南坪东路）</li>
 </ul>
 <hr>
-<p>*信息来源（2026年12月26日查询）：本地社区火锅/小面公开推荐与门店信息（大众点评口径、Wikivoyage渝中条目2026年10月更新、本地美食汇总等）。社区店营业状态、价格、排队情况变化快，出发当天用高德地图搜店名确认；导航到巷子口后找不到就问路边小卖部老板，重庆人指路很热情。*</p></div><script>/* Leaflet 1.9.4 (embedded, BSD-2-Clause) */
+<p>*信息来源（2026年12月26日查询）：本地社区火锅/小面公开推荐与门店信息（大众点评口径、Wikivoyage渝中条目2026年10月更新、本地美食汇总等）。社区店营业状态、价格、排队情况变化快，出发当天用高德地图搜店名确认；导航到巷子口后找不到就问路边小卖部老板，重庆人指路很热情。*</p></div><div class="panel" id="p-info"><h1>实用信息</h1>
+<div class="quick"><a href="#s1">每日预算</a><a href="#s2">天气穿衣</a><a href="#s3">行李清单</a><a href="#s4">拍照机位</a><a href="#s5">避坑清单</a><a href="#s6">应急信息</a><a href="#s7">伴手礼</a><a href="#s8">返程提醒</a></div>
+
+<h2 id="s1">一、每日预算表（每人估算）</h2>
+<p>按社区店人均+轨道交通估算，住宿和大交通已订不计。目标控制在1000元内。</p>
+<div class="tw"><table><tr><th>日期</th><th>交通</th><th>吃饭</th><th>门票/其他</th><th>小计</th></tr>
+<tr><td>12月30日 抵达·南岸</td><td>30</td><td>120</td><td>0</td><td>150</td></tr>
+<tr><td>12月31日 解放碑跨年</td><td>20</td><td>160</td><td>30（索道）</td><td>210</td></tr>
+<tr><td>1月1日 雨天慢游</td><td>20</td><td>130</td><td>0</td><td>150</td></tr>
+<tr><td>1月2日 李子坝·山城步道</td><td>30</td><td>150</td><td>0</td><td>180</td></tr>
+<tr><td>1月3日 观音桥</td><td>20</td><td>140</td><td>0</td><td>160</td></tr>
+<tr><td>1月4日 返程</td><td>20</td><td>100</td><td>0</td><td>120</td></tr>
+<tr><th colspan="4">合计（每人）</th><th>约970元</th></tr></table></div>
+<p>省钱要点：轨道交通优先、社区店吃饭、免费景点为主，火锅只吃1–2顿好的。</p>
+
+<h2 id="s2">二、天气穿衣（12月27日预报口径，出发前复查）</h2>
+<div class="tw"><table><tr><th>日期</th><th>天气</th><th>气温约</th><th>穿衣</th></tr>
+<tr><td>12月30日</td><td>多云转阴</td><td>7–13°C</td><td>厚外套+毛衣</td></tr>
+<tr><td>12月31日 跨年夜</td><td>阴，夜间阵雨可能</td><td>7–12°C</td><td>羽绒服+围巾，带折叠伞，江边风大</td></tr>
+<tr><td>1月1日</td><td>小雨</td><td>5–10°C</td><td>防水外套+防滑鞋，室内景点为主</td></tr>
+<tr><td>1月2日 最冷</td><td>阴冷</td><td>4–8°C</td><td>最厚装备，保暖内衣+羽绒服</td></tr>
+<tr><td>1月3日</td><td>多云</td><td>4–11°C</td><td>厚外套，早晚加围巾</td></tr>
+<tr><td>1月4日</td><td>多云</td><td>5–11°C</td><td>厚外套，方便赶车</td></tr></table></div>
+<p>重庆冬天湿冷，体感比温度低；鞋一定要防滑，石板路雨天很滑。</p>
+
+<h2 id="s3">三、行李清单（点选打勾，刷新重置）</h2>
+<div id="prog"><div id="progbar"></div></div><p id="progtxt">已勾 0 / 26</p>
+<label class="chk"><input type="checkbox" class="pack">身份证原件</label>
+<label class="chk"><input type="checkbox" class="pack">手机+充电器</label>
+<label class="chk"><input type="checkbox" class="pack">充电宝（随身带）</label>
+<label class="chk"><input type="checkbox" class="pack">耳机</label>
+<label class="chk"><input type="checkbox" class="pack">折叠伞</label>
+<label class="chk"><input type="checkbox" class="pack">厚外套/羽绒服</label>
+<label class="chk"><input type="checkbox" class="pack">围巾</label>
+<label class="chk"><input type="checkbox" class="pack">换洗衣物</label>
+<label class="chk"><input type="checkbox" class="pack">睡衣</label>
+<label class="chk"><input type="checkbox" class="pack">舒适防滑鞋</label>
+<label class="chk"><input type="checkbox" class="pack">洗漱用品</label>
+<label class="chk"><input type="checkbox" class="pack">护肤品</label>
+<label class="chk"><input type="checkbox" class="pack">纸巾湿巾</label>
+<label class="chk"><input type="checkbox" class="pack">口罩</label>
+<label class="chk"><input type="checkbox" class="pack">感冒药</label>
+<label class="chk"><input type="checkbox" class="pack">肠胃药</label>
+<label class="chk"><input type="checkbox" class="pack">创可贴</label>
+<label class="chk"><input type="checkbox" class="pack">晕车药</label>
+<label class="chk"><input type="checkbox" class="pack">水杯</label>
+<label class="chk"><input type="checkbox" class="pack">零食</label>
+<label class="chk"><input type="checkbox" class="pack">双肩包/斜挎包</label>
+<label class="chk"><input type="checkbox" class="pack">塑料袋（装湿衣物）</label>
+<label class="chk"><input type="checkbox" class="pack">眼镜/隐形眼镜</label>
+<label class="chk"><input type="checkbox" class="pack">手表充电器</label>
+<label class="chk"><input type="checkbox" class="pack">少量现金</label>
+<label class="chk"><input type="checkbox" class="pack">伴手礼袋子</label>
+
+<h2 id="s4">四、拍照机位</h2>
+<ul>
+<li><b>洪崖洞全景</b>：千厮门大桥上拍，或大剧院江滩对岸拍；亮灯后18:00–22:00最佳。</li>
+<li><b>李子坝穿楼</b>：站外观景平台，等列车进站前10秒连拍。</li>
+<li><b>解放碑</b>：步行街仰拍碑体+商圈灯光，跨年夜人多注意安全。</li>
+<li><b>南滨路夜景</b>：钟楼广场/长嘉汇观景台，拍渝中半岛天际线。</li>
+<li><b>山城步道/十八梯</b>：傍晚蓝调时刻拍老街灯火。</li>
+<li><b>鹅岭二厂</b>：天台和涂鸦墙，白天光线好。</li>
+<li><b>观音桥</b>：北城天街天桥拍商圈夜景和车流。</li>
+</ul>
+
+<h2 id="s5">五、避坑清单</h2>
+<ol>
+<li>洪崖洞没有“快速通道”，收费带路都是坑。</li>
+<li>长江索道只在官方公众号买票，不买黄牛票。</li>
+<li>打车用网约车，不坐喊客黑车，不拼车。</li>
+<li>网红店排队超过30分钟就换社区店，味道不差。</li>
+<li>景区里卖的“特产”溢价，伴手礼去超市/老店买。</li>
+<li>跨年夜解放碑周边交通管制，提前进场、步行散场。</li>
+<li>火锅从微辣起步，油碟解辣，别空腹吃辣。</li>
+<li>白象居是居民楼，保持安静，不对窗拍照。</li>
+<li>江边拍照不翻护栏，雨天石板路防滑。</li>
+</ol>
+
+<h2 id="s6">六、应急信息（公开电话）</h2>
+<p><a class="call" href="tel:110">110 报警</a><a class="call" href="tel:120">120 急救</a><a class="call" href="tel:119">119 火警</a><a class="call" href="tel:12345">12345 市民热线</a></p>
+<div class="tw"><table><tr><th>区域</th><th>医院（急诊）</th><th>派出所</th></tr>
+<tr><td>南岸·弹子石</td><td>重庆市第五人民医院新院区<br>南岸区望溪路121号<br>急诊 023-62876999</td><td>弹子石派出所<br>南岸区弹子石新街1号</td></tr>
+<tr><td>渝中·解放碑</td><td>重医附二院渝中院区<br>渝中区临江路74号<br>急救部 023-63694120</td><td>解放碑派出所<br>渝中区大同巷15号<br>023-63756361</td></tr>
+<tr><td>江北·观音桥</td><td>重庆市红十字会医院<br>江北区嘉陵一村1号<br>急救 023-88889120</td><td>观音桥派出所<br>江北区塔坪42号<br>023-67850030</td></tr></table></div>
+<p>紧急情况先打110/120，地址电话为公开信息，以官方最新公布为准。</p>
+
+<h2 id="s7">七、伴手礼清单（预算200–300元）</h2>
+<div class="tw"><table><tr><th>东西</th><th>参考价</th><th>在哪买</th></tr>
+<tr><td>陈麻花</td><td>约15–25元/袋</td><td>磁器口陈麻花老店/超市</td></tr>
+<tr><td>火锅底料</td><td>约20–40元/包</td><td>超市（桥头/德庄等本地牌子）</td></tr>
+<tr><td>合川桃片</td><td>约15–30元/盒</td><td>超市/老字号食品店</td></tr>
+<tr><td>江津米花糖</td><td>约15–25元/袋</td><td>超市</td></tr>
+<tr><td>怪味胡豆</td><td>约10–20元/袋</td><td>超市/社区食品店</td></tr></table></div>
+<p>提前列好给谁买，1月3日在观音桥超市一站买齐，别在景区买。</p>
+
+<h2 id="s8">八、返程提醒（1月4日）</h2>
+<div id="countdown">计算中…</div>
+<ul>
+<li>11:00前收拾行李，检查充电器、身份证。</li>
+<li>12:00前退房，行李寄存酒店前台。</li>
+<li>午饭吃清淡点，别吃太辣太撑。</li>
+<li><b>14:30前出发去重庆北站</b>（轨道3号线观音桥→重庆北站，预留充足时间）。</li>
+<li>到站后先看检票口，身份证随身。</li>
+</ul>
+<p>*天气、医院派出所电话为公开信息整理（2026年12月27日），出发前请再核对。*</p>
+</div>
+<script>/* Leaflet 1.9.4 (embedded, BSD-2-Clause) */
 /* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1013,4 +1129,18 @@ document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function
  else setTimeout(function(){map.invalidateSize()},50);
  window.scrollTo(0,0);
 };});
+</script><script>
+(function(){
+ var boxes=document.querySelectorAll('.pack');
+ function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++;b.parentNode.classList.toggle('done',b.checked)});
+  document.getElementById('progbar').style.width=(boxes.length?n/boxes.length*100:0)+'%';
+  document.getElementById('progtxt').textContent='已勾 '+n+' / '+boxes.length;}
+ boxes.forEach(function(b){b.onchange=upd});upd();
+ var target=new Date('2027-01-04T14:30:00+08:00').getTime();
+ function cd(){var d=target-Date.now();var el=document.getElementById('countdown');if(!el)return;
+  if(d<=0){el.textContent='返程出发时间到，出发去重庆北站！';return}
+  var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+  el.textContent='距1月4日14:30出发还有 '+days+'天 '+h+'时 '+m+'分 '+s+'秒';}
+ cd();setInterval(cd,1000);
+})();
 </script></body></html>
